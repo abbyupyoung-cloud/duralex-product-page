@@ -1,9 +1,10 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Duralex 咖啡地圖｜聖誕限定 × 台中草悟系</title><style>body{margin:0;background:#fff}</style></head><body><!-- Duralex Taiwan Cyberbiz 自定義 HTML — 聖誕咖啡地圖 × 草悟系（2026.12.14–2027.01.15）初稿 v17 2026-11-23（電腦版主視覺左右排版、杯款連官網、品牌區雜誌版型）
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Duralex 咖啡地圖｜聖誕限定 × 台中草悟系</title><style>body{margin:0;background:#fff}</style></head><body>
+<!-- Duralex Taiwan Cyberbiz 自定義 HTML — 聖誕咖啡地圖 × 草悟系（2026.12.14–2027.01.15）初稿 v17 2026-11-23（電腦版主視覺左右排版、杯款連官網、品牌區雜誌版型）
      待替換：① 咖啡廳介紹文案請店家確認 ② 02/03/05/08 店內照片 ③ IG 指定貼文連結（12/14 發布後）④ KOL 影片 -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Playfair+Display:ital,wght@0,700;0,900;1,700&amp;display=swap" rel="stylesheet" />
 <style type="text/css">
 .dxcm-wrap{--navy:#1f286f;--red:#ed6d0f;--green:#1f286f;--gold:#ed6d0f;--sky:#f2f1f0;--bg:#ffffff;--gray:#c1bebc;--line:#1f286f;--text:#2c3260;--muted:#6b7196;
-  font-family:'Noto Sans TC',sans-serif;color:var(--text);background:var(--bg);line-height:1.8;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);overflow:hidden;position:relative}
+  font-family:'Noto Sans TC',sans-serif;color:var(--text);background:var(--bg);line-height:1.8;width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);overflow:hidden;overflow:clip;position:relative}
 .dxcm-wrap *{box-sizing:border-box}
 .dxcm-wrap img{max-width:100%;display:block;height:auto}
 .dxcm-wrap p{margin:0 0 .8rem}
@@ -160,6 +161,24 @@
   .dxcm-links{display:flex;flex-direction:column;margin:0;gap:.1rem}
   .dxcm-links a{font-size:.78rem;padding:.38rem .7rem;text-align:center}
   .dxcm-nav .dxcm-btn{margin:.3rem 0 0;justify-content:center;font-size:.8rem;padding:.45rem .7rem}
+}
+
+/* 導覽列：目前畫面所在區塊亮橘色（純 CSS scroll-driven，不支援的瀏覽器維持原樣） */
+@supports (animation-timeline: view()) and (timeline-scope: none){
+  .dxcm-wrap{timeline-scope:--dx-how,--dx-lottery,--dx-about,--dx-map,--dx-cafes,--dx-cups}
+  #dxcm-how{view-timeline:--dx-how block;view-timeline-inset:40% 59%}
+  #dxcm-lottery{view-timeline:--dx-lottery block;view-timeline-inset:40% 59%}
+  #dxcm-about{view-timeline:--dx-about block;view-timeline-inset:40% 59%}
+  #dxcm-map{view-timeline:--dx-map block;view-timeline-inset:40% 59%}
+  #dxcm-cafes{view-timeline:--dx-cafes block;view-timeline-inset:40% 59%}
+  #dxcm-cups{view-timeline:--dx-cups block;view-timeline-inset:40% 59%}
+  @keyframes dxcm-on{0%,100%{background:var(--red);color:#fff}}
+  .dxcm-links a[href="#dxcm-how"]{animation:dxcm-on 1ms linear;animation-timeline:--dx-how;animation-range:cover 0% cover 100%}
+  .dxcm-links a[href="#dxcm-lottery"]{animation:dxcm-on 1ms linear;animation-timeline:--dx-lottery;animation-range:cover 0% cover 100%}
+  .dxcm-links a[href="#dxcm-about"]{animation:dxcm-on 1ms linear;animation-timeline:--dx-about;animation-range:cover 0% cover 100%}
+  .dxcm-links a[href="#dxcm-map"]{animation:dxcm-on 1ms linear;animation-timeline:--dx-map;animation-range:cover 0% cover 100%}
+  .dxcm-links a[href="#dxcm-cafes"]{animation:dxcm-on 1ms linear;animation-timeline:--dx-cafes;animation-range:cover 0% cover 100%}
+  .dxcm-links a[href="#dxcm-cups"]{animation:dxcm-on 1ms linear;animation-timeline:--dx-cups;animation-range:cover 0% cover 100%}
 }
 
 /* ── HERO（真實杯款 × 聖誕裝扮）── */
@@ -446,7 +465,7 @@ html,body{overflow-x:hidden}
       <div class="dxcm-links">
         <a href="#dxcm-how">活動辦法</a><a href="#dxcm-lottery">曬杯抽獎</a><a href="#dxcm-about">關於 Duralex</a><a href="#dxcm-map">咖啡地圖</a><a href="#dxcm-cafes">咖啡廳介紹</a><a href="#dxcm-cups">贈品杯款</a>
       </div>
-      <a class="dxcm-btn dxcm-btn-red" href="#dxcm-map">找咖啡廳</a>
+      <a class="dxcm-btn dxcm-btn-navy" href="#dxcm-map">找咖啡廳</a>
     </nav>
   </div>
 
@@ -833,4 +852,5 @@ html,body{overflow-x:hidden}
   </footer>
 
 </div>
+
 </body></html>
