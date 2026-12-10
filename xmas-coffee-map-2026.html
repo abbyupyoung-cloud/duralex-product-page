@@ -165,16 +165,17 @@
 
 /* 導覽列：目前畫面所在區塊亮橘色（純 CSS scroll-driven，不支援的瀏覽器維持原樣） */
 @supports (animation-timeline: view()) and (timeline-scope: none){
-  .dxcm-wrap{timeline-scope:--dx-how,--dx-lottery,--dx-about,--dx-map,--dx-cafes,--dx-cups}
+  .dxcm-wrap{timeline-scope:--dx-how,--dx-lottery,--dx-ugc,--dx-about,--dx-map,--dx-cafes,--dx-cups}
   #dxcm-how{view-timeline:--dx-how block;view-timeline-inset:40% 59%}
   #dxcm-lottery{view-timeline:--dx-lottery block;view-timeline-inset:40% 59%}
+  #dxcm-ugc{view-timeline:--dx-ugc block;view-timeline-inset:40% 59%}
   #dxcm-about{view-timeline:--dx-about block;view-timeline-inset:40% 59%}
   #dxcm-map{view-timeline:--dx-map block;view-timeline-inset:40% 59%}
   #dxcm-cafes{view-timeline:--dx-cafes block;view-timeline-inset:40% 59%}
   #dxcm-cups{view-timeline:--dx-cups block;view-timeline-inset:40% 59%}
   @keyframes dxcm-on{0%,100%{background:var(--red);color:#fff}}
   .dxcm-links a[href="#dxcm-how"]{animation:dxcm-on 1ms linear;animation-timeline:--dx-how;animation-range:cover 0% cover 100%}
-  .dxcm-links a[href="#dxcm-lottery"]{animation:dxcm-on 1ms linear;animation-timeline:--dx-lottery;animation-range:cover 0% cover 100%}
+  .dxcm-links a[href="#dxcm-lottery"]{animation:dxcm-on 1ms linear,dxcm-on 1ms linear;animation-timeline:--dx-lottery,--dx-ugc;animation-range:cover 0% cover 100%}
   .dxcm-links a[href="#dxcm-about"]{animation:dxcm-on 1ms linear;animation-timeline:--dx-about;animation-range:cover 0% cover 100%}
   .dxcm-links a[href="#dxcm-map"]{animation:dxcm-on 1ms linear;animation-timeline:--dx-map;animation-range:cover 0% cover 100%}
   .dxcm-links a[href="#dxcm-cafes"]{animation:dxcm-on 1ms linear;animation-timeline:--dx-cafes;animation-range:cover 0% cover 100%}
