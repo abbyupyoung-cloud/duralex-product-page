@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Duralex 咖啡地圖 曬杯牆</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&amp;family=Playfair+Display:wght@900&amp;display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#1f286f;--red:#ed6d0f;--sky:#f2f1f0;--text:#2c3260;--muted:#6b7196}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;font-family:'Noto Sans TC',sans-serif;overflow:hidden}
+.grid{overflow:hidden;padding:.3rem 0 .8rem;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;width:max-content;animation:mq var(--dur,48s) linear infinite}
+.grid:hover .track{animation-play-state:paused}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.grid{overflow-x:auto}}
+.post{flex:0 0 auto;width:220px;margin-right:1rem;background:#fff;border:2px solid var(--navy);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:5px 5px 0 rgba(31,40,111,.1);color:inherit;text-decoration:none}
+@media(min-width:760px){.post{width:270px;margin-right:1.3rem}}
+.hd{display:flex;align-items:center;gap:.5rem;padding:.55rem .7rem}
+.ava{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--sky);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:.8rem;color:var(--navy);text-transform:uppercase}
+.id{min-width:0;line-height:1.25}
+.id b{display:block;font-size:.8rem;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.id span{display:block;font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph{position:relative}
+.ph img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--sky)}
+.cup{position:absolute;left:8px;bottom:8px;background:var(--navy);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:.12rem .6rem}
+.demo{position:absolute;right:8px;top:8px;background:rgba(255,255,255,.92);color:var(--navy);font-size:.64rem;font-weight:700;border-radius:999px;padding:.05rem .5rem}
+.bd{padding:.55rem .75rem .8rem;font-size:.8rem;line-height:1.6;color:var(--text)}
+.act{display:flex;align-items:center;gap:.7rem;color:var(--navy);font-weight:700;font-size:.78rem;margin-bottom:.25rem}
+.act .h{color:var(--red)}
+.bd p{margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:3.84rem}
+.bd p b{color:var(--navy)}
+.bd .tag{color:#3a5fb0}
+</style>
+</head>
+<body>
+<div class="grid"><div class="track" id="t"></div></div>
+<script>
+// 資料：ugc.json（posts 由新到舊；demo:true = 示意卡）。真實留言滿 6 則後示意卡自動隱藏，真實最多顯示 12 則。
+const POST_URL='https://www.instagram.com/p/Dg6OSEkyC5t/';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function card(p){
+  const text=esc(String(p.text||'').replace(/@[\w.]+/g,'').replace(/\s+/g,' ').trim());
+  return `<a class="post" href="${POST_URL}" target="_blank" rel="noopener"><div class="hd"><span class="ava">${esc(p.user[0])}</span><div class="id"><b>@${esc(p.user)}</b>${p.shop?`<span>📍 ${esc(p.shop)}</span>`:''}</div></div>`+
+    `<div class="ph"><img src="${esc(p.img)}" alt="${esc(p.alt||('@'+p.user+' 的 Duralex 曬杯照'))}" loading="lazy" />${p.cup?`<span class="cup">${esc(p.cup)}</span>`:''}${p.demo?'<span class="demo">示意</span>':''}</div>`+
+    `<div class="bd"><div class="act">${p.likes?`<span class="h">♥ ${p.likes}</span>`:''}<span>💬 留言</span></div><p><b>${esc(p.user)}</b> ${text} <span class="tag">@好友 @好友</span></p></div></a>`;
+}
+fetch('ugc.json?t='+Math.floor(Date.now()/6e5)).then(r=>r.json()).then(d=>{
+  const real=d.posts.filter(p=>!p.demo).slice(0,12), demo=d.posts.filter(p=>p.demo);
+  let list=real.length>=6?real:real.concat(demo);
+  while(list.length<6)list=list.concat(list);
+  const html=list.map(card).join('');
+  const t=document.getElementById('t');
+  t.innerHTML=html+html.replace(/class="post"/g,'class="post" aria-hidden="true" tabindex="-1"');
+  t.style.setProperty('--dur',(list.length*8)+'s');
+});
+</script>
+</body>
+</html>
