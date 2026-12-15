@@ -1,0 +1,65 @@
+{
+ "updated": "2026-12-15",
+ "posts": [
+  {
+   "user": "mia.coffeewalk",
+   "shop": "Coffee Cipher",
+   "cup": "Picardie 130ml",
+   "img": "https://abbyupyoung-cloud.github.io/duralex-product-page/brand/ugc-picardie-1.jpg",
+   "alt": "手拿 Duralex Picardie 玻璃杯甜點",
+   "likes": 268,
+   "text": "昇平街散步途中，換到小小的 Picardie，拿來裝甜點剛剛好",
+   "demo": true
+  },
+  {
+   "user": "jo_dessertdiary",
+   "shop": "若草甜點店",
+   "cup": "Provence 130ml",
+   "img": "https://abbyupyoung-cloud.github.io/duralex-product-page/brand/provence-dessert.jpg",
+   "alt": "Duralex Provence 玻璃杯盛裝甜點",
+   "likes": 193,
+   "text": "小小的 Provence 裝甜點剛剛好，換到杯子就捨不得放下",
+   "demo": true
+  },
+  {
+   "user": "tingting.tc",
+   "shop": "NEWSSTAND",
+   "cup": "Lola 160ml",
+   "img": "https://abbyupyoung-cloud.github.io/duralex-product-page/brand/noel.jpg",
+   "alt": "聖誕餐桌上舉杯的 Duralex 玻璃杯",
+   "likes": 341,
+   "text": "和好姊妹乾杯！這杯要帶回家當聖誕派對杯",
+   "demo": true
+  },
+  {
+   "user": "kai.slowmorning",
+   "shop": "CAFEAO",
+   "cup": "Gigogne 160ml",
+   "img": "https://abbyupyoung-cloud.github.io/duralex-product-page/brand/xmas-tree.jpg",
+   "alt": "聖誕樹旁的 Duralex 玻璃杯",
+   "likes": 412,
+   "text": "把今天換到的 Gigogne 帶回家，擺在聖誕樹旁邊剛好",
+   "demo": true
+  },
+  {
+   "user": "yu_homecafe",
+   "shop": "Phase × 碧月",
+   "cup": "Picardie 130ml",
+   "img": "https://abbyupyoung-cloud.github.io/duralex-product-page/brand/ugc-picardie-2.jpg",
+   "alt": "Duralex Picardie 玻璃杯裝莓果氣泡飲",
+   "likes": 156,
+   "text": "週末在家做莓果氣泡飲，經典的 Picardie 杯身最上相",
+   "demo": true
+  },
+  {
+   "user": "ruby.weekendclub",
+   "shop": "BUBU ART CAFE",
+   "cup": "Provence 130ml",
+   "img": "https://abbyupyoung-cloud.github.io/duralex-product-page/brand/lifestyle.jpg",
+   "alt": "朋友聚會桌上的彩色 Duralex 玻璃杯",
+   "likes": 227,
+   "text": "跑完咖啡地圖，晚上找朋友來家裡玩牌，每人一杯",
+   "demo": true
+  }
+ ]
+}
