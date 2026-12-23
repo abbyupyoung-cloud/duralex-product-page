@@ -57,7 +57,7 @@
 .dxny-jack .dxny-h2{color:var(--c)}
 .dxny-jack .dxny-h2 em{color:var(--a3)}
 .dxny-big{font-size:clamp(88px,13vw,168px);font-weight:900;line-height:.95;color:var(--a3);letter-spacing:-.02em;margin-top:10px!important}
-.dxny-big small{font-size:.26em;letter-spacing:.04em;color:var(--c);margin-left:8px}
+.dxny-big small{font-size:.17em;letter-spacing:.02em;color:var(--c);margin-left:8px}
 .dxny-jack p.dxny-lead{color:#f6dccb;margin-top:24px!important;font-size:22px;font-weight:500}
 .dxny-deal{display:inline-flex;align-items:stretch;margin-top:22px;border:2px solid var(--a3);white-space:nowrap;max-width:100%}
 .dxny-deal b{background:var(--a3);color:var(--r2);font-size:26px;font-weight:900;padding:12px 20px}
@@ -85,6 +85,7 @@
 
 /* game */
 .dxny-game{background:#fff;border-top:2px solid var(--r);border-bottom:2px solid var(--r)}
+#dxny-prizes{border-bottom:2px solid var(--r)}
 .dxny-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:36px;border-left:2px solid var(--r)}
 .dxny-step{border-right:2px solid var(--r);padding:4px 20px}
 .dxny-step .n{font-size:40px;font-weight:900;color:var(--a);line-height:1}
@@ -256,25 +257,6 @@
   </div>
  </div>
 
- <!-- PRIZES -->
- <section class="dxny-sec" id="dxny-prizes">
-  <div class="dxny-in">
-   <p class="dxny-kick">Lucky Red Envelopes</p>
-   <h2 class="dxny-h2"><span style="white-space:nowrap">2,000 包新春紅包</span><em> 100% 中獎</em></h2>
-   <p class="dxny-lead">抽到自動存進會員帳戶，結帳直接折抵。</p>
-   <div class="dxny-prizes">
-    <div class="dxny-prize is-top"><span class="lv">特獎・六六大順</span><span class="val">$666<small>購物金</small></span><span class="qty">限量 1 名</span></div>
-    <div class="dxny-prize"><span class="lv">頭獎・金玉滿堂</span><span class="val">$168<small>購物金</small></span><span class="qty">30 名</span></div>
-    <div class="dxny-prize"><span class="lv">二獎・鴻運當頭</span><span class="val">9 折<small>優惠券</small></span><span class="qty">169 名</span></div>
-    <div class="dxny-prize"><span class="lv">三獎・財源滾滾</span><span class="val">$88<small>購物金</small></span><span class="qty">400 名</span></div>
-    <div class="dxny-prize"><span class="lv">四獎・步步高升</span><span class="val">95 折<small>優惠券</small></span><span class="qty">500 名</span></div>
-    <div class="dxny-prize"><span class="lv">五獎・好運連連</span><span class="val">$50<small>購物金</small></span><span class="qty">600 名</span></div>
-    <div class="dxny-prize"><span class="lv">六獎・一路順風</span><span class="val">免運<small>免運券</small></span><span class="qty">300 名</span></div>
-    <div class="dxny-prize is-note"><p><strong>滿 $600 可用</strong>可疊加 2 件 9 折<br>領取後 30 天有效</p></div>
-   </div>
-  </div>
- </section>
-
  <!-- GAME -->
  <section class="dxny-sec dxny-game" id="dxny-game">
   <div class="dxny-in">
@@ -295,6 +277,25 @@
     <a class="dxny-btn" href="https://www.duralex.com.tw/account/coupons">我的優惠券</a>
     <button type="button" class="dxny-btn is-line" onclick="dxnyShare(this)">分享給好友</button>
     <p class="tip">紅包數量有限，抽完為止。參加前請詳閱 <a href="#dxny-terms" style="text-decoration:underline">活動辦法與條款</a></p>
+   </div>
+  </div>
+ </section>
+
+ <!-- PRIZES -->
+ <section class="dxny-sec" id="dxny-prizes">
+  <div class="dxny-in">
+   <p class="dxny-kick">Lucky Red Envelopes</p>
+   <h2 class="dxny-h2"><span style="white-space:nowrap">2,000 包新春紅包</span><em> 100% 中獎</em></h2>
+   <p class="dxny-lead">抽到自動存進會員帳戶，結帳直接折抵。</p>
+   <div class="dxny-prizes">
+    <div class="dxny-prize is-top"><span class="lv">特獎・六六大順</span><span class="val">$666<small>購物金</small></span><span class="qty">限量 1 名</span></div>
+    <div class="dxny-prize"><span class="lv">頭獎・金玉滿堂</span><span class="val">$168<small>購物金</small></span><span class="qty">30 名</span></div>
+    <div class="dxny-prize"><span class="lv">二獎・鴻運當頭</span><span class="val">9 折<small>優惠券</small></span><span class="qty">169 名</span></div>
+    <div class="dxny-prize"><span class="lv">三獎・財源滾滾</span><span class="val">$88<small>購物金</small></span><span class="qty">400 名</span></div>
+    <div class="dxny-prize"><span class="lv">四獎・步步高升</span><span class="val">95 折<small>優惠券</small></span><span class="qty">500 名</span></div>
+    <div class="dxny-prize"><span class="lv">五獎・好運連連</span><span class="val">$50<small>購物金</small></span><span class="qty">600 名</span></div>
+    <div class="dxny-prize"><span class="lv">六獎・一路順風</span><span class="val">免運<small>免運券</small></span><span class="qty">300 名</span></div>
+    <div class="dxny-prize is-note"><p><strong>滿 $600 可用</strong>可疊加 2 件 9 折<br>領取後 30 天有效</p></div>
    </div>
   </div>
  </section>
