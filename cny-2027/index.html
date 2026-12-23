@@ -175,13 +175,13 @@
  .dxny-brand-img{padding:0}
  .dxny-feat li{grid-template-columns:1fr;gap:2px}
  .dxny-feat span{white-space:normal;font-size:15px}
- .dxny-stats{grid-template-columns:1fr}
+ .dxny-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  .dxny-acc .ct th,.dxny-acc .ct td{padding:8px 6px;font-size:13px}
  .dxny-acc .ct th:not(:nth-child(2)),.dxny-acc .ct td:not(:nth-child(2)){white-space:nowrap}
  .dxny-brand-btns .dxny-btn{flex:1 1 100%;justify-content:center}
- .dxny-stats li{display:flex;align-items:baseline;justify-content:center;gap:14px;padding:12px 14px}
- .dxny-stats b{font-size:22px}
- .dxny-stats span{margin-top:0}
+ .dxny-stats li{padding:12px 4px}
+ .dxny-stats b{font-size:17px}
+ .dxny-stats span{font-size:12px;margin-top:4px}
  .dxny-deco>div:nth-child(2),.dxny-deco>div:nth-child(4){display:none}
  .dxny-deco>div:nth-child(3){transform:scale(.6);transform-origin:top right}
  .dxny-bar nav{width:100%}
@@ -195,16 +195,20 @@
  .dxny-deco>div:nth-child(5){display:none}
 }
 @media (max-width:520px){
- .dxny-in{padding:0 16px}
+ .dxny-in{padding:0 24px}
  .dxny-prize{min-height:170px;padding:18px 14px}
  .dxny-prize .val{font-size:38px}
  .dxny-prize .val small{font-size:14px}
  .dxny-prize.is-note p strong{font-size:24px}
  .dxny-card .bd{padding:12px}
- .dxny-card .th{font-size:15px}
+ .dxny-card .th{font-size:14px}
  .dxny-card .pn{font-size:12.5px}
  .dxny-card .pr{font-size:17px}
  .dxny-frame .cb-game-iframe-wrapper iframe{height:420px}
+}
+@media (max-width:380px){
+ .dxny-card .th{font-size:13px}
+ .dxny-stats b{font-size:15px}
 }
 </style>
 
@@ -276,7 +280,7 @@
    <div class="dxny-gamebar">
     <a class="dxny-btn" href="https://www.duralex.com.tw/account/coupons">我的優惠券</a>
     <button type="button" class="dxny-btn is-line" onclick="dxnyShare(this)">分享給好友</button>
-    <p class="tip">紅包數量有限，抽完為止。參加前請詳閱 <a href="#dxny-terms" style="text-decoration:underline">活動辦法與條款</a></p>
+    <p class="tip"><span style="white-space:nowrap">紅包數量有限，抽完為止。</span><span style="white-space:nowrap">參加前請詳閱 <a href="#dxny-terms" style="text-decoration:underline">活動辦法與條款</a></span></p>
    </div>
   </div>
  </section>
@@ -341,7 +345,7 @@
    <div class="dxny-brand-tx">
     <p class="dxny-kick">Why Duralex · Since 1945</p>
     <h2 class="dxny-h2">法國國民玻璃杯 <em>陪你過年</em></h2>
-    <p class="dxny-lead">1945 年誕生於法國，至今仍在法國工廠生產。</p>
+    <p class="dxny-lead">1945 年誕生於法國，<span style="white-space:nowrap">至今仍在法國工廠生產。</span></p>
     <ul class="dxny-feat">
      <li><b>強化玻璃</b><span>比一般玻璃更耐衝擊，天天用也安心</span></li>
      <li><b>耐冷耐熱</b><span>耐溫 -20～200°C，可承受 130°C 瞬間溫差</span></li>
