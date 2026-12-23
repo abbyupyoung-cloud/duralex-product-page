@@ -17,7 +17,7 @@
 .dxny-sec{padding:84px 0}
 .dxny-kick{font-size:13px;font-weight:700;letter-spacing:.32em;color:var(--a2);text-transform:uppercase}
 .dxny-h2{font-size:clamp(30px,4.2vw,48px);font-weight:900;line-height:1.2;color:var(--r);margin-top:8px!important;letter-spacing:.02em}
-.dxny-h2 em{font-style:normal;color:var(--a)}
+.dxny-h2 em{font-style:normal;color:var(--a);white-space:nowrap}
 .dxny-lead{font-size:17px;margin-top:14px!important;max-width:640px}
 .dxny-btn{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:17px;padding:15px 30px;border:2px solid var(--r);background:var(--r);color:var(--c)!important;cursor:pointer;transition:background .15s,color .15s}
 .dxny-btn:hover{background:var(--r2);border-color:var(--r2)}
@@ -28,7 +28,16 @@
 .dxny-btn svg{width:18px;height:18px}
 
 /* hero */
-.dxny-hero picture,.dxny-hero img{width:100%}
+.dxny-jack{overflow:hidden;padding:110px 0 100px}
+.dxny-jack .dxny-in{position:relative;z-index:2}
+.dxny-jack h1.dxny-kick{margin:0}
+.dxny-rain{position:absolute;inset:0;z-index:1;pointer-events:none}
+.dxny-rain i{position:absolute;top:0;width:var(--s);height:calc(var(--s)*1.42);animation:dxny-fall var(--d) linear var(--dl) infinite;will-change:transform}
+.dxny-rain i svg{width:100%;height:100%;display:block}
+@keyframes dxny-fall{0%{transform:translate(0,-160px) rotate(var(--r0))}50%{transform:translate(var(--x),420px) rotate(calc((var(--r0) + var(--r1))/2))}100%{transform:translate(0,1150px) rotate(var(--r1))}}
+.dxny-env{animation:dxny-float 3.2s ease-in-out infinite;transform-origin:50% 0}
+@keyframes dxny-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.dxny-rain i,.dxny-env{animation:none}.dxny-rain i{top:calc(var(--s)*2)}}
 .dxny-bar{background:var(--r);color:var(--c)}
 .dxny-bar .dxny-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px;flex-wrap:wrap}
 .dxny-bar b{font-size:18px;letter-spacing:.06em}
@@ -52,27 +61,30 @@
 .dxny-env svg{width:100%;height:auto;display:block}
 
 /* prizes */
-.dxny-prizes{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;border-top:2px solid var(--r);border-left:2px solid var(--r)}
+.dxny-prizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--r);border-left:2px solid var(--r)}
 .dxny-prize{border-right:2px solid var(--r);border-bottom:2px solid var(--r);padding:26px 22px;background:#fff;display:flex;flex-direction:column;gap:6px;min-height:210px}
-.dxny-prize .lv{font-size:13px;font-weight:700;letter-spacing:.18em;color:var(--a2)}
+.dxny-prize .lv{font-size:16px;font-weight:900;letter-spacing:.08em;color:var(--r)}
 .dxny-prize .nm{font-size:17px;font-weight:900;color:var(--r)}
-.dxny-prize .val{font-size:34px;font-weight:900;line-height:1.1;color:var(--ink);margin-top:auto}
-.dxny-prize .qty{font-size:14px;font-weight:700;color:var(--a2)}
+.dxny-prize .val{font-size:52px;font-weight:900;line-height:1;color:var(--ink);margin-top:auto;letter-spacing:-.01em}
+.dxny-prize .val small{font-size:18px;font-weight:700;margin-left:6px;letter-spacing:0}
+.dxny-prize .qty{font-size:16px;font-weight:700;color:var(--a2)}
 .dxny-prize.is-top{background:var(--r);color:var(--c)}
 .dxny-prize.is-top .lv,.dxny-prize.is-top .qty{color:var(--a3)}
+.dxny-prize.is-top .val small{color:var(--c)}
 .dxny-prize.is-top .nm{color:var(--c)}
 .dxny-prize.is-top .val{color:var(--a3)}
 .dxny-prize.is-note{background:var(--a3);justify-content:center}
-.dxny-prize.is-note p{font-size:15px;font-weight:700;color:var(--r2)}
-.dxny-prize.is-note p strong{display:block;font-size:22px;font-weight:900;margin-bottom:6px}
+.dxny-prize.is-note p{font-size:17px;font-weight:700;color:var(--r2);line-height:1.6}
+.dxny-prize.is-note p strong{display:block;font-size:30px;font-weight:900;margin-bottom:8px;line-height:1.2}
 
 /* game */
 .dxny-game{background:#fff;border-top:2px solid var(--r);border-bottom:2px solid var(--r)}
-.dxny-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:36px;border-left:2px solid var(--r)}
+.dxny-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:36px;border-left:2px solid var(--r)}
 .dxny-step{border-right:2px solid var(--r);padding:4px 20px}
 .dxny-step .n{font-size:40px;font-weight:900;color:var(--a);line-height:1}
 .dxny-step h3{font-size:18px;font-weight:900;color:var(--r);margin-top:8px!important}
-.dxny-step p{font-size:14.5px;margin-top:4px!important}
+.dxny-step p{font-size:15px;margin-top:4px!important}
+@media (min-width:901px){.dxny-step p,.dxny-step h3,.dxny-prize .lv{white-space:nowrap}}
 .dxny-frame{margin-top:40px;border:2px solid var(--r);background:var(--c)}
 .dxny-frame .cb-game-iframe-wrapper iframe{display:block;width:100%;height:486px;border:0;overflow:hidden}
 .dxny-gamebar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:24px}
@@ -82,7 +94,7 @@
 .dxny-shophead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .dxny-tag9{background:var(--r);color:var(--c);font-weight:900;padding:14px 22px;font-size:20px;line-height:1.3}
 .dxny-tag9 span{display:block;font-size:13px;font-weight:700;color:var(--a3);letter-spacing:.2em}
-.dxny-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:36px}
+.dxny-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:36px}
 .dxny-card{background:#fff;border:2px solid var(--r);display:flex;flex-direction:column;transition:border-color .15s}
 .dxny-card:hover{border-color:var(--a)}
 .dxny-card .img{aspect-ratio:1/1;background:#fff;overflow:hidden;border-bottom:2px solid var(--r);position:relative}
@@ -90,12 +102,22 @@
 .dxny-card:hover .img img{transform:scale(1.04)}
 .dxny-card .badge{position:absolute;left:0;top:0;background:var(--r);color:var(--c);font-size:13px;font-weight:900;padding:5px 10px;letter-spacing:.08em}
 .dxny-card .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
+.dxny-card .tm{font-size:13px;font-weight:900;letter-spacing:.2em;color:var(--a2)}
 .dxny-card .th{font-size:17px;font-weight:900;color:var(--r)}
+.dxny-card .tm,.dxny-card .th,.dxny-card .pn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dxny-card .pn{font-size:13.5px;color:#6b5a50;line-height:1.55}
 .dxny-card .pr{margin-top:auto;padding-top:10px;font-size:20px;font-weight:900;color:var(--ink)}
 .dxny-card .pr small{font-size:13px;font-weight:700;color:#8b7a70;margin-left:2px}
 .dxny-more{text-align:center;margin-top:36px}
 
+.dxny-brand{background:#fff;border-top:2px solid var(--r)}
+.dxny-brand .dxny-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
+.dxny-brand-img{border:2px solid var(--r)}
+.dxny-brand-img img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.dxny-stats{list-style:none;margin:28px 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--r);border-left:2px solid var(--r)}
+.dxny-stats li{border-right:2px solid var(--r);border-bottom:2px solid var(--r);padding:18px 16px}
+.dxny-stats b{display:block;font-size:30px;font-weight:900;color:var(--r);line-height:1.1;white-space:nowrap}
+.dxny-stats span{display:block;font-size:14px;font-weight:700;color:var(--a2);margin-top:6px;white-space:nowrap}
 /* terms & faq */
 .dxny-terms{background:#fff;border-top:2px solid var(--r)}
 .dxny-acc{margin-top:28px;border-top:2px solid var(--r)}
@@ -122,16 +144,26 @@
  .dxny-sec{padding:60px 0}
  .dxny-jack .dxny-in{grid-template-columns:1fr;gap:28px}
  .dxny-env{width:160px}
- .dxny-prizes{grid-template-columns:repeat(2,1fr)}
- .dxny-steps{grid-template-columns:repeat(2,1fr);row-gap:24px}
- .dxny-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .dxny-prizes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dxny-steps{grid-template-columns:1fr;row-gap:0;border-left:0;border-top:2px solid var(--r)}
+ .dxny-step{border-right:0;border-bottom:2px solid var(--r);padding:14px 4px;display:grid;grid-template-columns:56px 1fr;column-gap:8px;align-items:center}
+ .dxny-step .n{font-size:30px;grid-row:span 2}
+ .dxny-step h3{margin-top:0!important}
+ .dxny-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .dxny-brand .dxny-in{grid-template-columns:1fr;gap:28px}
+ .dxny-stats{grid-template-columns:1fr}
+ .dxny-stats li{display:flex;align-items:baseline;gap:14px;padding:12px 14px}
+ .dxny-stats b{font-size:22px}
+ .dxny-stats span{margin-top:0}
  .dxny-bar nav{width:100%}
  .dxny-bar nav a{flex:1;text-align:center;padding:9px 8px;font-size:14px}
 }
 @media (max-width:520px){
  .dxny-in{padding:0 16px}
  .dxny-prize{min-height:170px;padding:18px 14px}
- .dxny-prize .val{font-size:26px}
+ .dxny-prize .val{font-size:38px}
+ .dxny-prize .val small{font-size:14px}
+ .dxny-prize.is-note p strong{font-size:24px}
  .dxny-card .bd{padding:12px}
  .dxny-card .th{font-size:15px}
  .dxny-card .pn{font-size:12.5px}
@@ -142,14 +174,42 @@
 
 <div class="dxny-wrap">
 
- <!-- HERO -->
- <header class="dxny-hero">
-  <h1 class="dxny-sr">Duralex 2027 新春接好運抽紅包｜六六大順開運紅包 $666 購物金限量 1 名・新年專區任選 2 件 9 折</h1>
-  <picture>
-   <source media="(max-width:760px)" srcset="kv/kv-m.jpg">
-   <img src="kv/kv-pc.jpg" alt="Duralex 新春接好運抽紅包 2026.12.30–2027.01.31" width="1920" height="720">
-  </picture>
+<!-- HERO：特獎主視覺＋紅包雨動畫 -->
+ <header class="dxny-sec dxny-jack">
+   <div class="dxny-rain" aria-hidden="true">
+    <svg width="0" height="0" style="position:absolute"><defs><symbol id="dxny-env" viewBox="0 0 100 142"><rect width="100" height="142" fill="#e01822"/><path d="M0 50L26 142H0Z" fill="#c70f1b"/><path d="M26 118L62 132L100 104V142H26Z" fill="#d0121e"/><path d="M0 3H100V15C100 47 74 65 50 65S0 47 0 15Z" fill="#9e0b13"/><path d="M0 0H100V12C100 44 74 62 50 62S0 44 0 12Z" fill="#e52a2e"/><circle cx="50" cy="62" r="16" fill="#f9cf1c" stroke="#f2a51f" stroke-width="3"/><text x="50" y="69" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-weight="900" font-size="19" fill="#e01822">$</text></symbol></defs></svg>
+    <i style="left:20.7%;--s:34px;--d:7.8s;--dl:-9.2s;--r0:-30deg;--r1:-121deg;--x:43px"><svg><use href="#dxny-env"/></svg></i>
+    <i style="left:97.9%;--s:40px;--d:9.4s;--dl:-0.4s;--r0:22deg;--r1:131deg;--x:3px"><svg><use href="#dxny-env"/></svg></i>
+    <i style="left:55.3%;--s:54px;--d:7.5s;--dl:-3.0s;--r0:-38deg;--r1:88deg;--x:-8px"><svg><use href="#dxny-env"/></svg></i>
+    <i style="left:45.4%;--s:34px;--d:11.4s;--dl:-8.6s;--r0:-28deg;--r1:-137deg;--x:19px"><svg><use href="#dxny-env"/></svg></i>
+    <i style="left:81.0%;--s:34px;--d:11.0s;--dl:-4.4s;--r0:-29deg;--r1:114deg;--x:6px"><svg><use href="#dxny-env"/></svg></i>
+    <i style="left:88.1%;--s:62px;--d:11.9s;--dl:-7.9s;--r0:29deg;--r1:-93deg;--x:29px"><svg><use href="#dxny-env"/></svg></i>
+    <i style="left:17.4%;--s:34px;--d:9.7s;--dl:-7.6s;--r0:16deg;--r1:147deg;--x:-15px"><svg><use href="#dxny-env"/></svg></i>
+    <i style="left:83.5%;--s:54px;--d:7.8s;--dl:-9.9s;--r0:-28deg;--r1:121deg;--x:-15px"><svg><use href="#dxny-env"/></svg></i>
+    <i style="left:93.0%;--s:54px;--d:10.0s;--dl:-2.6s;--r0:-21deg;--r1:106deg;--x:-24px"><svg><use href="#dxny-env"/></svg></i>
+    <i style="left:88.8%;--s:46px;--d:9.1s;--dl:-3.5s;--r0:14deg;--r1:122deg;--x:-22px"><svg><use href="#dxny-env"/></svg></i>
+    <i style="left:81.4%;--s:54px;--d:8.1s;--dl:-5.2s;--r0:-19deg;--r1:-104deg;--x:38px"><svg><use href="#dxny-env"/></svg></i>
+    <i style="left:88.5%;--s:40px;--d:9.5s;--dl:-5.8s;--r0:13deg;--r1:-122deg;--x:-52px"><svg><use href="#dxny-env"/></svg></i>
+    <i style="left:91.6%;--s:54px;--d:11.2s;--dl:-12.7s;--r0:-32deg;--r1:-94deg;--x:56px"><svg><use href="#dxny-env"/></svg></i>
+    <i style="left:-1.7%;--s:54px;--d:8.3s;--dl:-11.4s;--r0:-36deg;--r1:-118deg;--x:-17px"><svg><use href="#dxny-env"/></svg></i>
+    <i style="left:95.0%;--s:54px;--d:7.7s;--dl:-2.6s;--r0:-12deg;--r1:108deg;--x:41px"><svg><use href="#dxny-env"/></svg></i>
+    <i style="left:2.9%;--s:34px;--d:7.6s;--dl:-9.4s;--r0:36deg;--r1:-107deg;--x:-14px"><svg><use href="#dxny-env"/></svg></i>
+   </div>
+  <div class="dxny-in">
+   <div>
+    <h1 class="dxny-kick">2027 Duralex 新春接好運抽紅包 · 特獎</h1>
+    <h2 class="dxny-h2">六六大順・<em>開運紅包</em></h2>
+    <p class="dxny-big">$666<small>購物金</small></p>
+    <span class="dxny-limit">2,000 包裡只有 1 包｜限量 1 名</span>
+    <p class="dxny-lead">登入會員就能抽，每包都有獎。</p>
+   </div>
+   <div class="dxny-env" aria-hidden="true">
+    <svg viewBox="0 0 200 284"><rect width="200" height="284" fill="#e01822"/><path d="M0 100L52 284H0Z" fill="#c70f1b"/><path d="M52 236L124 264L200 208V284H52Z" fill="#d0121e"/><path d="M0 6H200V30C200 94 148 130 100 130S0 94 0 30Z" fill="#9e0b13"/><path d="M0 0H200V24C200 88 148 124 100 124S0 88 0 24Z" fill="#e52a2e"/><circle cx="100" cy="124" r="34" fill="#f9cf1c" stroke="#f2a51f" stroke-width="6"/><text x="100" y="138" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-weight="900" font-size="40" fill="#e01822">$</text><text x="100" y="214" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-weight="900" font-size="50" fill="#f8eedc">$666</text></svg>
+   </div>
+  </div>
  </header>
+
+
  <div class="dxny-bar">
   <div class="dxny-in">
    <b>活動期間 <span>2026.12.30 – 2027.01.31</span></b>
@@ -161,37 +221,21 @@
   </div>
  </div>
 
- <!-- JACKPOT -->
- <section class="dxny-sec dxny-jack">
-  <div class="dxny-in">
-   <div>
-    <p class="dxny-kick">Grand Prize · 特獎</p>
-    <h2 class="dxny-h2">六六大順・<em>開運紅包</em></h2>
-    <p class="dxny-big">$666<small>購物金</small></p>
-    <span class="dxny-limit">2,000 包裡只有 1 包｜限量 1 名</span>
-    <p class="dxny-lead">新年第一份好運藏在紅包裡。登入會員就能抽，每一包都有獎。</p>
-   </div>
-   <div class="dxny-env" aria-hidden="true">
-    <svg viewBox="0 0 200 284"><rect width="200" height="284" fill="#e01822"/><path d="M0 100L52 284H0Z" fill="#c70f1b"/><path d="M52 236L124 264L200 208V284H52Z" fill="#d0121e"/><path d="M0 6H200V30C200 94 148 130 100 130S0 94 0 30Z" fill="#9e0b13"/><path d="M0 0H200V24C200 88 148 124 100 124S0 88 0 24Z" fill="#e52a2e"/><circle cx="100" cy="124" r="34" fill="#f9cf1c" stroke="#f2a51f" stroke-width="6"/><text x="100" y="138" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-weight="900" font-size="40" fill="#e01822">$</text><text x="100" y="214" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-weight="900" font-size="50" fill="#f8eedc">$666</text></svg>
-   </div>
-  </div>
- </section>
-
  <!-- PRIZES -->
  <section class="dxny-sec" id="dxny-prizes">
   <div class="dxny-in">
    <p class="dxny-kick">Lucky Red Envelopes</p>
    <h2 class="dxny-h2">2,000 包新春紅包<em>，100% 中獎</em></h2>
-   <p class="dxny-lead">每包紅包都是一張優惠券，抽到自動存進會員帳戶，結帳時就能折抵。</p>
+   <p class="dxny-lead">抽到自動存進會員帳戶，結帳直接折抵。</p>
    <div class="dxny-prizes">
-    <div class="dxny-prize is-top"><span class="lv">特獎｜大吉</span><span class="nm">六六大順・開運紅包</span><span class="val">$666 購物金</span><span class="qty">限量 1 名</span></div>
-    <div class="dxny-prize"><span class="lv">頭獎｜上上吉</span><span class="nm">金玉滿堂・新春大紅包</span><span class="val">$168 購物金</span><span class="qty">30 名</span></div>
-    <div class="dxny-prize"><span class="lv">二獎｜上吉</span><span class="nm">鴻運當頭・新春 9 折神券</span><span class="val">9 折券</span><span class="qty">169 名</span></div>
-    <div class="dxny-prize"><span class="lv">三獎｜中上吉</span><span class="nm">財源滾滾・開運發財包</span><span class="val">$88 購物金</span><span class="qty">400 名</span></div>
-    <div class="dxny-prize"><span class="lv">四獎｜中吉</span><span class="nm">步步高升・迎春 95 折券</span><span class="val">95 折券</span><span class="qty">500 名</span></div>
-    <div class="dxny-prize"><span class="lv">五獎｜小吉</span><span class="nm">好運連連・迎春小紅包</span><span class="val">$50 購物金</span><span class="qty">600 名</span></div>
-    <div class="dxny-prize"><span class="lv">六獎｜福氣</span><span class="nm">一路順風・免運祝福包</span><span class="val">免運券</span><span class="qty">300 名</span></div>
-    <div class="dxny-prize is-note"><p><strong>單筆滿 $600 可用</strong>可與新年專區「任選 2 件 9 折」一起使用，領取後 30 天內有效。</p></div>
+    <div class="dxny-prize is-top"><span class="lv">特獎・六六大順</span><span class="val">$666<small>購物金</small></span><span class="qty">限量 1 名</span></div>
+    <div class="dxny-prize"><span class="lv">頭獎・金玉滿堂</span><span class="val">$168<small>購物金</small></span><span class="qty">30 名</span></div>
+    <div class="dxny-prize"><span class="lv">二獎・鴻運當頭</span><span class="val">9 折<small>優惠券</small></span><span class="qty">169 名</span></div>
+    <div class="dxny-prize"><span class="lv">三獎・財源滾滾</span><span class="val">$88<small>購物金</small></span><span class="qty">400 名</span></div>
+    <div class="dxny-prize"><span class="lv">四獎・步步高升</span><span class="val">95 折<small>優惠券</small></span><span class="qty">500 名</span></div>
+    <div class="dxny-prize"><span class="lv">五獎・好運連連</span><span class="val">$50<small>購物金</small></span><span class="qty">600 名</span></div>
+    <div class="dxny-prize"><span class="lv">六獎・一路順風</span><span class="val">免運<small>免運券</small></span><span class="qty">300 名</span></div>
+    <div class="dxny-prize is-note"><p><strong>滿 $600 可用</strong>可疊加 2 件 9 折<br>領取後 30 天有效</p></div>
    </div>
   </div>
  </section>
@@ -202,10 +246,10 @@
    <p class="dxny-kick">Play · 抽紅包</p>
    <h2 class="dxny-h2">點開紅包，<em>接住新年好運</em></h2>
    <div class="dxny-steps">
-    <div class="dxny-step"><span class="n">01</span><h3>登入會員</h3><p>登入 Duralex 官網會員，還沒註冊的話先免費加入。</p></div>
-    <div class="dxny-step"><span class="n">02</span><h3>點開紅包</h3><p>每天 2 次機會，每晚 00:00 重新計算。</p></div>
-    <div class="dxny-step"><span class="n">03</span><h3>自動歸戶</h3><p>抽到的優惠券會直接存進「我的優惠券」。</p></div>
-    <div class="dxny-step"><span class="n">04</span><h3>結帳折抵</h3><p>單筆滿 $600 即可使用，還能疊加 2 件 9 折。</p></div>
+    <div class="dxny-step"><span class="n">01</span><h3>登入會員</h3><p>沒有帳號？先免費註冊</p></div>
+    <div class="dxny-step"><span class="n">02</span><h3>點開紅包</h3><p>每天 2 次，00:00 重新計算</p></div>
+    <div class="dxny-step"><span class="n">03</span><h3>自動歸戶</h3><p>優惠券直接存進會員帳戶</p></div>
+    <div class="dxny-step"><span class="n">04</span><h3>結帳折抵</h3><p>滿 $600 可用，可疊加 9 折</p></div>
    </div>
    <div class="dxny-frame">
     <div class="cb-game-iframe-wrapper">
@@ -215,7 +259,7 @@
    <div class="dxny-gamebar">
     <a class="dxny-btn" href="https://www.duralex.com.tw/account/coupons">我的優惠券</a>
     <button type="button" class="dxny-btn is-line" onclick="dxnyShare(this)">分享給好友</button>
-    <p class="tip">紅包數量有限，抽完為止。</p>
+    <p class="tip">紅包數量有限，抽完為止。參加前請詳閱 <a href="#dxny-terms" style="text-decoration:underline">活動辦法與條款</a></p>
    </div>
   </div>
  </section>
@@ -232,16 +276,34 @@
     <div class="dxny-tag9"><span>NEW YEAR DEAL</span>任選 2 件 9 折<br>再用紅包折抵</div>
    </div>
    <div class="dxny-grid">
-    <a class="dxny-card" href="https://www.duralex.com.tw/products/setsgold"><div class="img"><span class="badge">主推</span><img src="https://cdn-next.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzc1MjI5MDE4LzE3OTc5MTA2NjFfYjEwZmExYWRkNmUzMmQ4ZWM0YzIuanBlZyJdLFsicCIsInRodW1iIiwiNDgweDQ4MCJdXQ.jpeg?sha=62bf5d096d23c859" alt="Duralex 金玉滿堂 圍爐團圓杯盤組 琥珀" loading="lazy"></div><div class="bd"><span class="th">金玉滿堂・圍爐團圓杯盤組</span><span class="pn">Picardie 琥珀杯 250ml ×2＋湯盤 23cm ×2</span><span class="pr">NT$ 799</span></div></a>
-    <a class="dxny-card" href="https://www.duralex.com.tw/products/versaillesambermug"><div class="img"><img src="https://cdn-next.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzQ2OTA5Mzc1LzE3NzQ1MTczNjdfYzg5YzJkOWUwZGNiYTY1YzZjOTMucG5nIl0sWyJwIiwidGh1bWIiLCI0ODB4NDgwIl1d.png?sha=9b8e0de44e75782d" alt="Duralex Versailles 琥珀馬克杯" loading="lazy"></div><div class="bd"><span class="th">招財進寶・琥珀暖心馬克杯</span><span class="pn">Versailles 馬克杯 260ml｜2～6 入</span><span class="pr">NT$ 500<small>起</small></span></div></a>
-    <a class="dxny-card" href="https://www.duralex.com.tw/products/picardieambertumbler"><div class="img"><img src="https://cdn-next.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzQ2OTA5NzUzLzE3NzY0MDM3MjVfMjUzYTA2MjI3MGZmZjdiYTY1MTIucG5nIl0sWyJwIiwidGh1bWIiLCI0ODB4NDgwIl1d.png?sha=9cb5da7be7b2c5fb" alt="Duralex Picardie 琥珀玻璃杯" loading="lazy"></div><div class="bd"><span class="th">金光閃閃・Picardie 經典琥珀杯</span><span class="pn">Picardie 玻璃杯 250～360ml｜4～6 入</span><span class="pr">NT$ 660<small>起</small></span></div></a>
-    <a class="dxny-card" href="https://www.duralex.com.tw/products/lysstackablemarinemug-20261"><div class="img"><img src="https://cdn-next.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzcyNzAxNjczLzE3OTIwNTQ2NDNfM2E4ZGE3MjU3MDdjODdkNDQyYjQucG5nIl0sWyJwIiwidGh1bWIiLCI0ODB4NDgwIl1d.png?sha=119cd9970cdf49e3" alt="Duralex Lys 琥珀杯盤組" loading="lazy"></div><div class="bd"><span class="th">花開富貴・Lys 琥珀下午茶杯盤組</span><span class="pn">Lys 杯 180ml＋盤 13.5cm｜6 入組</span><span class="pr">NT$ 1,512</span></div></a>
-    <a class="dxny-card" href="https://www.duralex.com.tw/products/gigognecleartumbler-set"><div class="img"><img src="https://cdn-next.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzQ3NTg0NTUyLzE3ODc2NDA4MzhfMDA1YTkwOTM1YjU0YTUyYWNiYzYucG5nIl0sWyJwIiwidGh1bWIiLCI0ODB4NDgwIl1d.png?sha=353e5574173cecbc" alt="Duralex Gigogne 透明杯盤組" loading="lazy"></div><div class="bd"><span class="th">晶瑩剔透・Gigogne 經典杯盤組</span><span class="pn">Gigogne 杯 220ml＋盤 13.4cm｜6 入組</span><span class="pr">NT$ 1,620</span></div></a>
-    <a class="dxny-card" href="https://www.duralex.com.tw/products/picardiemixedtumbler"><div class="img"><img src="https://cdn-next.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzU5MjMwODM3LzE3NTg2ODU5NzJfMmI2NGJkZGZmNzE5MjhlZDU3NjUuanBlZyJdLFsicCIsInRodW1iIiwiNDgweDQ4MCJdXQ.jpeg?sha=13a0a71464384622" alt="Duralex Picardie 玫瑰粉海水藍 雙色禮盒" loading="lazy"></div><div class="bd"><span class="th">好事成雙・粉藍雙色禮盒</span><span class="pn">Picardie 250ml｜4 入｜玫瑰粉＋海水藍</span><span class="pr">NT$ 720</span></div></a>
-    <a class="dxny-card" href="https://www.duralex.com.tw/products/picardiemixedtumbler-2026"><div class="img"><img src="https://cdn-next.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzY2NzM1NDAzLzE3NzYzOTgwNzZfN2QxYWYyYzczZWU2MjY1M2Y2M2MucG5nIl0sWyJwIiwidGh1bWIiLCI0ODB4NDgwIl1d.png?sha=c26fdff84d882a57" alt="Duralex Picardie 玫瑰粉綠 雙色禮盒" loading="lazy"></div><div class="bd"><span class="th">春意盎然・粉綠雙色禮盒</span><span class="pn">Picardie 250ml｜4 入｜玫瑰粉＋綠</span><span class="pr">NT$ 780</span></div></a>
-    <a class="dxny-card" href="https://www.duralex.com.tw/products/lysrectanglefrostedtackbowl-2026101"><div class="img"><img src="https://cdn-next.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzcyODEzNTA3LzE3OTE4ODU0NTdfZGE2N2FhZTNjODc3NTczODkwN2IuanBlZyJdLFsicCIsInRodW1iIiwiNDgweDQ4MCJdXQ.jpeg?sha=56daba4f52b23167" alt="Duralex Lys 長方形保鮮盒 3 入組" loading="lazy"></div><div class="bd"><span class="th">迎新納吉・好運藏鮮組</span><span class="pn">Lys 長方形保鮮盒 3 入｜390／1100／1650ml</span><span class="pr">NT$ 1,350</span></div></a>
+    <a class="dxny-card" target="_blank" rel="noopener" href="https://www.duralex.com.tw/products/setsgold"><div class="img"><span class="badge">主推</span><img src="https://cdn-next.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzc1MjI5MDE4LzE3OTc5MTA2NjFfYjEwZmExYWRkNmUzMmQ4ZWM0YzIuanBlZyJdLFsicCIsInRodW1iIiwiNDgweDQ4MCJdXQ.jpeg?sha=62bf5d096d23c859" alt="Duralex 金玉滿堂 圍爐團圓杯盤組 琥珀" loading="lazy"></div><div class="bd"><span class="tm">金玉滿堂</span><span class="th">圍爐團圓杯盤組</span><span class="pn">琥珀杯 ×2＋湯盤 ×2</span><span class="pr">NT$ 799</span></div></a>
+    <a class="dxny-card" target="_blank" rel="noopener" href="https://www.duralex.com.tw/products/versaillesambermug"><div class="img"><img src="https://cdn-next.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzQ2OTA5Mzc1LzE3NzQ1MTczNjdfYzg5YzJkOWUwZGNiYTY1YzZjOTMucG5nIl0sWyJwIiwidGh1bWIiLCI0ODB4NDgwIl1d.png?sha=9b8e0de44e75782d" alt="Duralex Versailles 琥珀馬克杯" loading="lazy"></div><div class="bd"><span class="tm">招財進寶</span><span class="th">琥珀馬克杯</span><span class="pn">260ml｜2～6 入</span><span class="pr">NT$ 500<small>起</small></span></div></a>
+    <a class="dxny-card" target="_blank" rel="noopener" href="https://www.duralex.com.tw/products/picardieambertumbler"><div class="img"><img src="https://cdn-next.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzQ2OTA5NzUzLzE3NzY0MDM3MjVfMjUzYTA2MjI3MGZmZjdiYTY1MTIucG5nIl0sWyJwIiwidGh1bWIiLCI0ODB4NDgwIl1d.png?sha=9cb5da7be7b2c5fb" alt="Duralex Picardie 琥珀玻璃杯" loading="lazy"></div><div class="bd"><span class="tm">金光閃閃</span><span class="th">Picardie 琥珀杯</span><span class="pn">250～360ml｜4～6 入</span><span class="pr">NT$ 660<small>起</small></span></div></a>
+    <a class="dxny-card" target="_blank" rel="noopener" href="https://www.duralex.com.tw/products/lysstackablemarinemug-20261"><div class="img"><img src="https://cdn-next.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzcyNzAxNjczLzE3OTIwNTQ2NDNfM2E4ZGE3MjU3MDdjODdkNDQyYjQucG5nIl0sWyJwIiwidGh1bWIiLCI0ODB4NDgwIl1d.png?sha=119cd9970cdf49e3" alt="Duralex Lys 琥珀杯盤組" loading="lazy"></div><div class="bd"><span class="tm">花開富貴</span><span class="th">Lys 琥珀杯盤組</span><span class="pn">180ml 杯＋盤｜6 入組</span><span class="pr">NT$ 1,512</span></div></a>
+    <a class="dxny-card" target="_blank" rel="noopener" href="https://www.duralex.com.tw/products/gigognecleartumbler-set"><div class="img"><img src="https://cdn-next.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzQ3NTg0NTUyLzE3ODc2NDA4MzhfMDA1YTkwOTM1YjU0YTUyYWNiYzYucG5nIl0sWyJwIiwidGh1bWIiLCI0ODB4NDgwIl1d.png?sha=353e5574173cecbc" alt="Duralex Gigogne 透明杯盤組" loading="lazy"></div><div class="bd"><span class="tm">晶瑩剔透</span><span class="th">Gigogne 透明杯盤組</span><span class="pn">220ml 杯＋盤｜6 入組</span><span class="pr">NT$ 1,620</span></div></a>
+    <a class="dxny-card" target="_blank" rel="noopener" href="https://www.duralex.com.tw/products/picardiemixedtumbler"><div class="img"><img src="https://cdn-next.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzU5MjMwODM3LzE3NTg2ODU5NzJfMmI2NGJkZGZmNzE5MjhlZDU3NjUuanBlZyJdLFsicCIsInRodW1iIiwiNDgweDQ4MCJdXQ.jpeg?sha=13a0a71464384622" alt="Duralex Picardie 玫瑰粉海水藍 雙色禮盒" loading="lazy"></div><div class="bd"><span class="tm">好事成雙</span><span class="th">粉藍雙色禮盒</span><span class="pn">Picardie 250ml｜4 入</span><span class="pr">NT$ 720</span></div></a>
+    <a class="dxny-card" target="_blank" rel="noopener" href="https://www.duralex.com.tw/products/picardiemixedtumbler-2026"><div class="img"><img src="https://cdn-next.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzY2NzM1NDAzLzE3NzYzOTgwNzZfN2QxYWYyYzczZWU2MjY1M2Y2M2MucG5nIl0sWyJwIiwidGh1bWIiLCI0ODB4NDgwIl1d.png?sha=c26fdff84d882a57" alt="Duralex Picardie 玫瑰粉綠 雙色禮盒" loading="lazy"></div><div class="bd"><span class="tm">春意盎然</span><span class="th">粉綠雙色禮盒</span><span class="pn">Picardie 250ml｜4 入</span><span class="pr">NT$ 780</span></div></a>
+    <a class="dxny-card" target="_blank" rel="noopener" href="https://www.duralex.com.tw/products/lysrectanglefrostedtackbowl-2026101"><div class="img"><img src="https://cdn-general.cybassets.com/media/W1siZiIsIjI5Mzc1L3Byb2R1Y3RzLzcyODEzNTA3LzE3OTE4ODUzNjdfMzY0Y2E1ZDJlZjkwOGQ1NDU3ZjkucG5nIl0sWyJwIiwidGh1bWIiLCI2MDB4NjAwIl1d.png?sha=e61e78d78900ef9a" alt="Duralex Lys 長方形保鮮盒 3 入組" loading="lazy"></div><div class="bd"><span class="tm">迎新納吉</span><span class="th">Lys 長方形保鮮盒</span><span class="pn">3 入組｜藍蓋</span><span class="pr">NT$ 1,350</span></div></a>
    </div>
-   <div class="dxny-more"><a class="dxny-btn is-line" href="https://www.duralex.com.tw/collections/all-products">逛更多新年好物</a></div>
+   <div class="dxny-more"><a class="dxny-btn is-line" target="_blank" rel="noopener" href="https://www.duralex.com.tw/collections/all-products">逛更多新年好物</a></div>
+  </div>
+ </section>
+
+ <!-- BRAND -->
+ <section class="dxny-sec dxny-brand" id="dxny-brand">
+  <div class="dxny-in">
+   <div class="dxny-brand-img"><img src="kv/brand-cheers.jpg" alt="用 Duralex Picardie 玻璃杯乾杯" width="960" height="1200" loading="lazy"></div>
+   <div class="dxny-brand-tx">
+    <p class="dxny-kick">Why Duralex · Since 1945</p>
+    <h2 class="dxny-h2">法國國民玻璃杯，<em>陪你過年</em></h2>
+    <p class="dxny-lead">1945 年誕生於法國，至今仍是法國製造。</p>
+    <ul class="dxny-stats">
+     <li><b>1945</b><span>法國創立・法國製造</span></li>
+     <li><b>-20～200°C</b><span>耐溫範圍</span></li>
+     <li><b>130°C</b><span>可承受瞬間溫差</span></li>
+    </ul>
+    <a class="dxny-btn is-line" target="_blank" rel="noopener" href="https://www.duralex.com.tw/blogs/news/199729">認識 Duralex</a>
+   </div>
   </div>
  </section>
 
@@ -251,7 +313,7 @@
    <p class="dxny-kick">Terms &amp; FAQ</p>
    <h2 class="dxny-h2">活動辦法<em>與常見問題</em></h2>
    <div class="dxny-acc">
-    <details>
+    <details open>
      <summary>活動辦法與條款</summary>
      <div class="ct">
       <h3>一、活動期間與參與資格</h3>
