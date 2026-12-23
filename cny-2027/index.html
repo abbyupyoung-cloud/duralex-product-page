@@ -57,6 +57,10 @@
 .dxny-big small{font-size:.26em;letter-spacing:.04em;color:var(--c);margin-left:8px}
 .dxny-limit{display:inline-block;margin-top:18px;background:var(--a3);color:var(--r2);font-weight:900;font-size:18px;padding:6px 16px}
 .dxny-jack p.dxny-lead{color:#f6dccb}
+.dxny-deal{display:inline-flex;align-items:stretch;margin-top:22px;border:2px solid var(--a3);white-space:nowrap;max-width:100%}
+.dxny-deal b{background:var(--a3);color:var(--r2);font-size:22px;font-weight:900;padding:10px 18px}
+.dxny-deal span{color:var(--a3);font-size:18px;font-weight:700;padding:10px 18px;display:flex;align-items:center}
+.dxny-deal:hover span{background:var(--a3);color:var(--r2)}
 .dxny-env{width:min(340px,80%);margin:0 auto}
 .dxny-env svg{width:100%;height:auto;display:block}
 
@@ -144,6 +148,8 @@
  .dxny-sec{padding:60px 0}
  .dxny-jack .dxny-in{grid-template-columns:1fr;gap:28px}
  .dxny-env{width:160px}
+ .dxny-deal b{font-size:17px;padding:8px 12px}
+ .dxny-deal span{font-size:14px;padding:8px 12px}
  .dxny-prizes{grid-template-columns:repeat(2,minmax(0,1fr))}
  .dxny-steps{grid-template-columns:1fr;row-gap:0;border-left:0;border-top:2px solid var(--r)}
  .dxny-step{border-right:0;border-bottom:2px solid var(--r);padding:14px 4px;display:grid;grid-template-columns:56px 1fr;column-gap:8px;align-items:center}
@@ -202,6 +208,7 @@
     <p class="dxny-big">$666<small>購物金</small></p>
     <span class="dxny-limit">2,000 包裡只有 1 包｜限量 1 名</span>
     <p class="dxny-lead">登入會員就能抽，每包都有獎。</p>
+    <a class="dxny-deal" href="#dxny-shop"><b>指定商品任選 2 件 9 折</b><span>可再用紅包折抵</span></a>
    </div>
    <div class="dxny-env" aria-hidden="true">
     <svg viewBox="0 0 200 284"><rect width="200" height="284" fill="#e01822"/><path d="M0 100L52 284H0Z" fill="#c70f1b"/><path d="M52 236L124 264L200 208V284H52Z" fill="#d0121e"/><path d="M0 6H200V30C200 94 148 130 100 130S0 94 0 30Z" fill="#9e0b13"/><path d="M0 0H200V24C200 88 148 124 100 124S0 88 0 24Z" fill="#e52a2e"/><circle cx="100" cy="124" r="34" fill="#f9cf1c" stroke="#f2a51f" stroke-width="6"/><text x="100" y="138" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-weight="900" font-size="40" fill="#e01822">$</text><text x="100" y="214" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-weight="900" font-size="50" fill="#f8eedc">$666</text></svg>
@@ -215,7 +222,7 @@
    <b>活動期間 <span>2026.12.30 – 2027.01.31</span></b>
    <nav>
     <a href="#dxny-game">立即抽紅包</a>
-    <a href="#dxny-shop">新年專區 2 件 9 折</a>
+    <a href="#dxny-shop">任選 2 件 9 折</a>
     <a href="#dxny-terms">活動辦法</a>
    </nav>
   </div>
