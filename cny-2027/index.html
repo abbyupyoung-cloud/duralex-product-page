@@ -114,12 +114,24 @@
 .dxny-card .pr small{font-size:13px;font-weight:700;color:#8b7a70;margin-left:2px}
 .dxny-more{text-align:center;margin-top:36px}
 
-.dxny-brand{background:#fff;border-top:2px solid var(--r)}
-.dxny-brand .dxny-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center}
-.dxny-brand-img{border:2px solid var(--r)}
-.dxny-brand-img img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.dxny-stats{list-style:none;margin:28px 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--r);border-left:2px solid var(--r)}
-.dxny-stats li{border-right:2px solid var(--r);border-bottom:2px solid var(--r);padding:18px 16px}
+.dxny-brand{background:var(--r);color:var(--c);position:relative;overflow:hidden;padding:110px 0}
+.dxny-deco>div{position:absolute;z-index:1}
+.dxny-brand .dxny-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+.dxny-brand .dxny-kick{color:var(--a3)}
+.dxny-brand .dxny-h2{color:var(--c)}
+.dxny-brand .dxny-h2 em{color:var(--a3)}
+.dxny-brand .dxny-lead{color:#f6dccb}
+.dxny-brand-img{position:relative;padding:0 0 70px}
+.dxny-brand-img>img{width:100%;aspect-ratio:4/5;object-fit:cover;border:6px solid var(--c)}
+.dxny-brand-img figure{position:absolute;right:-28px;bottom:0;width:58%;margin:0;background:var(--c);border:6px solid var(--c)}
+.dxny-brand-img figure img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.dxny-brand-img figcaption{font-size:13px;font-weight:700;color:var(--r2);padding:6px 4px 2px;white-space:nowrap}
+.dxny-feat{list-style:none;margin:26px 0 0;padding:0;border-top:2px solid rgba(248,238,220,.35)}
+.dxny-feat li{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:14px 0;border-bottom:2px solid rgba(248,238,220,.35);align-items:baseline}
+.dxny-feat b{font-size:18px;font-weight:900;color:var(--a3);white-space:nowrap}
+.dxny-feat span{font-size:16px;white-space:nowrap}
+.dxny-stats{list-style:none;margin:26px 0 30px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dxny-stats li{background:var(--c);padding:16px}
 .dxny-stats b{display:block;font-size:30px;font-weight:900;color:var(--r);line-height:1.1;white-space:nowrap}
 .dxny-stats span{display:block;font-size:14px;font-weight:700;color:var(--a2);margin-top:6px;white-space:nowrap}
 /* terms & faq */
@@ -156,11 +168,18 @@
  .dxny-step .n{font-size:30px;grid-row:span 2}
  .dxny-step h3{margin-top:0!important}
  .dxny-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
- .dxny-brand .dxny-in{grid-template-columns:1fr;gap:28px}
+ .dxny-brand{padding:90px 0 70px}
+ .dxny-brand .dxny-in{grid-template-columns:1fr;gap:36px}
+ .dxny-brand-img{padding:0 0 50px;margin-right:24px}
+ .dxny-brand-img figure{right:-24px}
+ .dxny-feat li{grid-template-columns:1fr;gap:2px}
+ .dxny-feat span{white-space:normal;font-size:15px}
  .dxny-stats{grid-template-columns:1fr}
  .dxny-stats li{display:flex;align-items:baseline;gap:14px;padding:12px 14px}
  .dxny-stats b{font-size:22px}
  .dxny-stats span{margin-top:0}
+ .dxny-deco>div:nth-child(2),.dxny-deco>div:nth-child(4){display:none}
+ .dxny-deco>div:nth-child(3){transform:scale(.6);transform-origin:top right}
  .dxny-bar nav{width:100%}
  .dxny-bar nav a{flex:1;text-align:center;padding:9px 8px;font-size:14px}
 }
@@ -298,18 +317,34 @@
 
  <!-- BRAND -->
  <section class="dxny-sec dxny-brand" id="dxny-brand">
+  <div class="dxny-deco" aria-hidden="true">
+   <div style="left:3%;top:-6px"><svg viewBox="0 0 100 210" style="width:86px;display:block"><line x1="50" y1="0" x2="50" y2="50" stroke="#f6c766" stroke-width="2.5"/><rect x="30" y="48" width="40" height="10" fill="#f6c766"/><ellipse cx="50" cy="110" rx="48" ry="54" fill="#e39a26"/><path d="M50 58C22 80 22 140 50 162M50 58C78 80 78 140 50 162M50 58V162" stroke="#b8700f" stroke-width="3" fill="none"/><rect x="30" y="160" width="40" height="10" fill="#f6c766"/><path d="M40 170V204M50 170V210M60 170V204" stroke="#f6c766" stroke-width="3"/></svg></div>
+   <div style="left:9%;top:-6px;transform:scale(.7);transform-origin:top"><svg viewBox="0 0 100 210" style="width:86px;display:block"><line x1="50" y1="0" x2="50" y2="50" stroke="#f6c766" stroke-width="2.5"/><rect x="30" y="48" width="40" height="10" fill="#f6c766"/><ellipse cx="50" cy="110" rx="48" ry="54" fill="#e39a26"/><path d="M50 58C22 80 22 140 50 162M50 58C78 80 78 140 50 162M50 58V162" stroke="#b8700f" stroke-width="3" fill="none"/><rect x="30" y="160" width="40" height="10" fill="#f6c766"/><path d="M40 170V204M50 170V210M60 170V204" stroke="#f6c766" stroke-width="3"/></svg></div>
+   <div style="right:-30px;top:-50px"><svg viewBox="0 0 320 200" style="width:250px;display:block"><path d="M320 10C250 30 200 60 160 110S80 170 10 180M200 62C210 90 240 110 280 112M160 110C150 80 120 60 90 58" fill="none" stroke="#f6c766" stroke-width="6" stroke-linecap="round"/><circle cx="90" cy="58" r="11" fill="#f8eedc"/><circle cx="90" cy="58" r="3.8" fill="#e39a26"/><circle cx="280" cy="112" r="12" fill="#f8eedc"/><circle cx="280" cy="112" r="4.2" fill="#e39a26"/><circle cx="120" cy="150" r="10" fill="#f8eedc"/><circle cx="120" cy="150" r="3.5" fill="#e39a26"/><circle cx="230" cy="40" r="10" fill="#f8eedc"/><circle cx="230" cy="40" r="3.5" fill="#e39a26"/><circle cx="40" cy="176" r="8" fill="#f8eedc"/><circle cx="40" cy="176" r="2.8" fill="#e39a26"/><circle cx="300" cy="20" r="8" fill="#f8eedc"/><circle cx="300" cy="20" r="2.8" fill="#e39a26"/></svg></div>
+   <div style="left:-40px;bottom:40px"><svg viewBox="0 0 220 90" style="width:220px;display:block"><path d="M20 80C0 80 0 50 24 48C24 24 56 16 70 34C80 6 130 4 140 34C156 22 186 30 186 52C214 52 216 80 196 80Z" fill="#a30f16"/></svg></div>
+   <div style="right:6%;bottom:26px"><svg viewBox="0 0 220 90" style="width:220px;display:block"><path d="M20 80C0 80 0 50 24 48C24 24 56 16 70 34C80 6 130 4 140 34C156 22 186 30 186 52C214 52 216 80 196 80Z" fill="#a30f16"/></svg></div>
+  </div>
   <div class="dxny-in">
-   <div class="dxny-brand-img"><img src="kv/brand-cheers.jpg" alt="用 Duralex Picardie 玻璃杯乾杯" width="960" height="1200" loading="lazy"></div>
+   <div class="dxny-brand-img">
+    <img src="kv/brand-cheers.jpg" alt="用 Duralex Picardie 玻璃杯乾杯" width="960" height="1200" loading="lazy">
+    <figure><img src="kv/brand-bottom.jpg" alt="Duralex Picardie 杯底 MADE IN FRANCE 字樣" width="800" height="522" loading="lazy"><figcaption>杯底的 MADE IN FRANCE</figcaption></figure>
+   </div>
    <div class="dxny-brand-tx">
     <p class="dxny-kick">Why Duralex · Since 1945</p>
     <h2 class="dxny-h2">法國國民玻璃杯，<em>陪你過年</em></h2>
-    <p class="dxny-lead">1945 年誕生於法國，至今仍是法國製造。</p>
-    <ul class="dxny-stats">
-     <li><b>1945</b><span>法國創立・法國製造</span></li>
-     <li><b>-20～200°C</b><span>耐溫範圍</span></li>
-     <li><b>130°C</b><span>可承受瞬間溫差</span></li>
+    <p class="dxny-lead">1945 年誕生於法國，至今仍在法國工廠生產。</p>
+    <ul class="dxny-feat">
+     <li><b>強化玻璃</b><span>比一般玻璃更耐衝擊，天天用也安心</span></li>
+     <li><b>耐冷耐熱</b><span>耐溫 -20～200°C，可承受 130°C 瞬間溫差</span></li>
+     <li><b>經典 Picardie</b><span>法國餐廳、咖啡館與家庭餐桌的日常杯</span></li>
+     <li><b>好清洗</b><span>可放洗碗機，聚餐後收拾更輕鬆</span></li>
     </ul>
-    <a class="dxny-btn is-line" target="_blank" rel="noopener" href="https://www.duralex.com.tw/blogs/news/199729">認識 Duralex</a>
+    <ul class="dxny-stats">
+     <li><b>1945</b><span>法國創立</span></li>
+     <li><b>-20～200°C</b><span>耐溫範圍</span></li>
+     <li><b>130°C</b><span>瞬間溫差</span></li>
+    </ul>
+    <a class="dxny-btn is-amber" target="_blank" rel="noopener" href="https://www.duralex.com.tw/blogs/news/199729">認識 Duralex 品牌故事</a>
    </div>
   </div>
  </section>
