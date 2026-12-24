@@ -4,6 +4,7 @@
 <style>body{margin:0;background:#f8eedc} .pv-nav{height:56px;background:#1f286f;color:#fff;display:flex;align-items:center;padding:0 24px;font:700 15px sans-serif;letter-spacing:.1em}</style>
 </head><body><div class="pv-nav">DURALEX（官網選單示意）</div>
 <!-- Duralex 2027 新春接好運抽紅包 活動頁｜CYBERBIZ 自訂頁面片段（全部樣式限定在 .dxny-wrap，不使用圓角／漸層／陰影） -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Noto+Serif+TC:wght@800&text=New%20YarOf2%E4%BB%B69%E6%8A%98&display=swap">
 <style>
 .dxny-wrap{--r:#c8161d;--r2:#a30f16;--er:#e01822;--a:#e39a26;--a2:#b8700f;--a3:#f6c766;--c:#f8eedc;--ink:#3a1a12;--gy:#f9cf1c;--go:#f2a51f;
  width:100vw;position:relative;left:50%;margin-left:-50vw;overflow:hidden;background:var(--c);color:var(--ink);
@@ -74,6 +75,38 @@
 @keyframes dxny-wipe{0%{clip-path:inset(0 0 0 100%);z-index:2}5%{clip-path:inset(0 0 0 0)}25%{clip-path:inset(0 0 0 0);z-index:2}26%{z-index:1}30%{clip-path:inset(0 0 0 0)}31%,100%{clip-path:inset(0 0 0 100%);z-index:1}}
 .dxny-show .dxny-env{position:absolute;z-index:3;width:36%;left:-16%;bottom:-8%;margin:0}
 @media (prefers-reduced-motion:reduce){.dxny-show .ph{animation:none}.dxny-show .ph:nth-child(1){clip-path:none}}
+
+
+/* hero：New Year Offer 琥珀餐桌（結合社群封面定稿） */
+.dxny-nyo{background:#ebe7e3;color:#3b2412;position:relative}
+.dxny-nyo .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:600px}
+.dxny-nyo .tx{display:flex;flex-direction:column;justify-content:center;padding:56px 48px 56px max(24px,calc((100vw - 1160px)/2 + 24px))}
+.dxny-nyo h1{font-size:15px;font-weight:700;letter-spacing:.24em;color:#a10f17;margin:0 0 18px}
+.dxny-nyo .t{font-family:"Bodoni Moda","Bodoni 72",Didot,serif;font-weight:500;font-size:clamp(64px,7.4vw,112px);line-height:.98;letter-spacing:-.02em;color:#3b2412;margin:0}
+.dxny-nyo .t span{display:block;white-space:nowrap}
+.dxny-nyo .t em{font-style:normal;font-family:"Noto Serif TC",serif;font-weight:800;color:#b5121b;font-size:.6em;letter-spacing:.04em;margin-left:.3em}
+.dxny-nyo .rl{height:2px;background:#a10f17;width:min(100%,540px);margin:26px 0 18px}
+.dxny-nyo .if{display:flex;gap:32px;align-items:stretch}
+.dxny-nyo .if>div+div{border-left:1px solid rgba(59,36,18,.35);padding-left:32px}
+.dxny-nyo .if p{margin:0;font-size:16px;letter-spacing:.14em;color:#3b2412}
+.dxny-nyo .if b{display:block;font-size:24px;font-weight:500;letter-spacing:.02em;margin-top:2px;white-space:nowrap}
+.dxny-nyo .if b i{font-style:normal;color:#b5121b;font-weight:700}
+.dxny-nyo .nt{margin:22px 0 0;font-size:15px;color:#6b5040}
+.dxny-nyo .ph{position:relative;overflow:hidden}
+.dxny-nyo .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;max-width:none}
+@media (max-width:760px){
+ .dxny-nyo .g{grid-template-columns:1fr;min-height:0}
+ .dxny-nyo .tx{padding:28px 24px 18px}
+ .dxny-nyo h1{font-size:12px;letter-spacing:.16em;margin-bottom:10px}
+ .dxny-nyo .t{font-size:min(14.5vw,64px)}
+ .dxny-nyo .rl{margin:14px 0 12px}
+ .dxny-nyo .if{gap:18px}
+ .dxny-nyo .if>div+div{padding-left:18px}
+ .dxny-nyo .if p{font-size:12px;letter-spacing:.1em}
+ .dxny-nyo .if b{font-size:17px}
+ .dxny-nyo .nt{display:none}
+ .dxny-nyo .ph{aspect-ratio:4/3}
+}
 
 /* prizes */
 .dxny-prizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:40px;border-top:2px solid var(--r);border-left:2px solid var(--r)}
@@ -274,44 +307,20 @@
 
 <div class="dxny-wrap">
 
-<!-- HERO：特獎主視覺＋紅包雨動畫 -->
- <header class="dxny-sec dxny-jack">
-   <div class="dxny-rain" aria-hidden="true">
-    <svg width="0" height="0" style="position:absolute"><defs><symbol id="dxny-env" viewBox="0 0 100 142"><rect width="100" height="142" fill="#b80d18"/><path d="M0 59L50 102L0 142Z" fill="#e3202a"/><path d="M100 59L50 102L100 142Z" fill="#cc111c"/><path d="M0 142L50 93L100 142Z" fill="#a90c15"/><path d="M0 140L50 91L100 140V142H0Z" fill="#da1620"/><path d="M0 3H100V15C100 47 74 65 50 65S0 47 0 15Z" fill="#9e0b13"/><path d="M0 0H100V12C100 44 74 62 50 62S0 44 0 12Z" fill="#e52a2e"/><circle cx="50" cy="62" r="16" fill="#f9cf1c" stroke="#f2a51f" stroke-width="3"/><text x="50" y="69" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-weight="900" font-size="19" fill="#e01822">$</text></symbol></defs></svg>
-    <i style="left:20.7%;--s:34px;--d:7.8s;--dl:-9.2s;--r0:-30deg;--r1:-121deg;--x:43px"><svg><use href="#dxny-env"/></svg></i>
-    <i style="left:97.9%;--s:40px;--d:9.4s;--dl:-0.4s;--r0:22deg;--r1:131deg;--x:3px"><svg><use href="#dxny-env"/></svg></i>
-    <i style="left:55.3%;--s:54px;--d:7.5s;--dl:-3.0s;--r0:-38deg;--r1:88deg;--x:-8px"><svg><use href="#dxny-env"/></svg></i>
-    <i style="left:45.4%;--s:34px;--d:11.4s;--dl:-8.6s;--r0:-28deg;--r1:-137deg;--x:19px"><svg><use href="#dxny-env"/></svg></i>
-    <i style="left:81.0%;--s:34px;--d:11.0s;--dl:-4.4s;--r0:-29deg;--r1:114deg;--x:6px"><svg><use href="#dxny-env"/></svg></i>
-    <i style="left:88.1%;--s:62px;--d:11.9s;--dl:-7.9s;--r0:29deg;--r1:-93deg;--x:29px"><svg><use href="#dxny-env"/></svg></i>
-    <i style="left:17.4%;--s:34px;--d:9.7s;--dl:-7.6s;--r0:16deg;--r1:147deg;--x:-15px"><svg><use href="#dxny-env"/></svg></i>
-    <i style="left:83.5%;--s:54px;--d:7.8s;--dl:-9.9s;--r0:-28deg;--r1:121deg;--x:-15px"><svg><use href="#dxny-env"/></svg></i>
-    <i style="left:93.0%;--s:54px;--d:10.0s;--dl:-2.6s;--r0:-21deg;--r1:106deg;--x:-24px"><svg><use href="#dxny-env"/></svg></i>
-    <i style="left:88.8%;--s:46px;--d:9.1s;--dl:-3.5s;--r0:14deg;--r1:122deg;--x:-22px"><svg><use href="#dxny-env"/></svg></i>
-    <i style="left:81.4%;--s:54px;--d:8.1s;--dl:-5.2s;--r0:-19deg;--r1:-104deg;--x:38px"><svg><use href="#dxny-env"/></svg></i>
-    <i style="left:88.5%;--s:40px;--d:9.5s;--dl:-5.8s;--r0:13deg;--r1:-122deg;--x:-52px"><svg><use href="#dxny-env"/></svg></i>
-    <i style="left:91.6%;--s:54px;--d:11.2s;--dl:-12.7s;--r0:-32deg;--r1:-94deg;--x:56px"><svg><use href="#dxny-env"/></svg></i>
-    <i style="left:-1.7%;--s:54px;--d:8.3s;--dl:-11.4s;--r0:-36deg;--r1:-118deg;--x:-17px"><svg><use href="#dxny-env"/></svg></i>
-    <i style="left:95.0%;--s:54px;--d:7.7s;--dl:-2.6s;--r0:-12deg;--r1:108deg;--x:41px"><svg><use href="#dxny-env"/></svg></i>
-    <i style="left:2.9%;--s:34px;--d:7.6s;--dl:-9.4s;--r0:36deg;--r1:-107deg;--x:-14px"><svg><use href="#dxny-env"/></svg></i>
-   </div>
-  <div class="dxny-in">
-   <div>
-    <h1 class="dxny-kick">2027 Duralex 新春接好運抽紅包</h1>
-    <h2 class="dxny-h2">六六大順・<em>開運紅包</em></h2>
-    <p class="dxny-big">$666<small>購物金</small></p>
-    <p class="dxny-lead">免費加入 Duralex 會員就能抽 <span style="white-space:nowrap">每包 100% 都有獎</span></p>
-    <a class="dxny-deal" href="#dxny-shop"><b>指定商品任選 2 件 9 折</b><span>可再用紅包折抵</span></a>
-   </div>
-   <div class="dxny-show" aria-hidden="true">
-    <div class="ph"><img src="kv/hero1.jpg" alt=""></div>
-    <div class="ph"><img src="kv/hero2.jpg" alt=""></div>
-    <div class="ph"><img src="kv/hero3.jpg" alt=""></div>
-    <div class="ph"><img src="kv/hero4.jpg" alt=""></div>
-    <div class="dxny-env">
-    <svg viewBox="0 0 200 284"><rect width="200" height="284" fill="#b80d18"/><path d="M0 118L100 204L0 284Z" fill="#e3202a"/><path d="M200 118L100 204L200 284Z" fill="#cc111c"/><path d="M0 284L100 186L200 284Z" fill="#a90c15"/><path d="M0 280L100 182L200 280V284H0Z" fill="#da1620"/><path d="M0 6H200V30C200 94 148 130 100 130S0 94 0 30Z" fill="#9e0b13"/><path d="M0 0H200V24C200 88 148 124 100 124S0 88 0 24Z" fill="#e52a2e"/><circle cx="100" cy="124" r="34" fill="#f9cf1c" stroke="#f2a51f" stroke-width="6"/><text x="100" y="138" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-weight="900" font-size="40" fill="#e01822">$</text><text x="100" y="246" text-anchor="middle" font-family="Noto Sans TC,sans-serif" font-weight="900" font-size="50" fill="#f8eedc">$666</text></svg>
+<!-- HERO：New Year Offer 琥珀餐桌 -->
+ <header class="dxny-nyo">
+  <div class="g">
+   <div class="tx">
+    <h1>2027 DURALEX 新春接好運抽紅包</h1>
+    <h2 class="t"><span>New Year</span><span>Offer<em>2件9折</em></span></h2>
+    <div class="rl"></div>
+    <div class="if">
+     <div><p>新春抽紅包</p><b>最高 <i>$666</i> 購物金</b></div>
+     <div><p>12/30–1/30</p><b><i>優惠</i>可疊加</b></div>
     </div>
+    <p class="nt">免費加入 Duralex 會員就能抽，每包 100% 都有獎；指定商品任選 2 件 9 折，可再用紅包折抵。</p>
    </div>
+   <div class="ph"><img src="kv/hero-table.jpg" alt="Duralex 琥珀色 Picardie 玻璃杯與餐盤的新年餐桌"></div>
   </div>
  </header>
 
