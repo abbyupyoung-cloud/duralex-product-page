@@ -4,7 +4,7 @@
 <style>body{margin:0;background:#f8eedc} .pv-nav{height:56px;background:#1f286f;color:#fff;display:flex;align-items:center;padding:0 24px;font:700 15px sans-serif;letter-spacing:.1em}</style>
 </head><body><div class="pv-nav">DURALEX（官網選單示意）</div>
 <!-- Duralex 2027 新春接好運抽紅包 活動頁｜CYBERBIZ 自訂頁面片段（全部樣式限定在 .dxny-wrap，不使用圓角／漸層／陰影） -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Noto+Serif+TC:wght@800&text=New%20YarOf2%E4%BB%B69%E6%8A%98&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Noto+Serif+TC:wght@800&text=New%20YarOf2%E4%BB%B69%E6%8A%98&display=swap">
 <style>
 .dxny-wrap{--r:#c8161d;--r2:#a30f16;--er:#e01822;--a:#e39a26;--a2:#b8700f;--a3:#f6c766;--c:#f8eedc;--ink:#3a1a12;--gy:#f9cf1c;--go:#f2a51f;
  width:100vw;position:relative;left:50%;margin-left:-50vw;overflow:hidden;background:var(--c);color:var(--ink);
@@ -79,10 +79,10 @@
 
 /* hero：New Year Offer 琥珀餐桌（結合社群封面定稿） */
 .dxny-nyo{background:#ebe7e3;color:#3b2412;position:relative}
-.dxny-nyo .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:600px}
+.dxny-nyo .g{display:grid;grid-template-columns:minmax(0,1fr) auto}
 .dxny-nyo .tx{display:flex;flex-direction:column;justify-content:center;padding:56px 48px 56px max(24px,calc((100vw - 1160px)/2 + 24px))}
 .dxny-nyo h1{font-size:15px;font-weight:700;letter-spacing:.24em;color:#a10f17;margin:0 0 18px}
-.dxny-nyo .t{font-family:"Bodoni Moda","Bodoni 72",Didot,serif;font-weight:500;font-size:clamp(64px,7.4vw,112px);line-height:.98;letter-spacing:-.02em;color:#3b2412;margin:0}
+.dxny-nyo .t{font-family:"Bodoni Moda","Bodoni 72",Didot,serif;font-weight:700;font-optical-sizing:none;font-variation-settings:"opsz" 18;font-size:clamp(64px,7.4vw,112px);line-height:.98;letter-spacing:-.02em;color:#3b2412;margin:0}
 .dxny-nyo .t span{display:block;white-space:nowrap}
 .dxny-nyo .t em{font-style:normal;font-family:"Noto Serif TC",serif;font-weight:800;color:#b5121b;font-size:.6em;letter-spacing:.04em;margin-left:.3em}
 .dxny-nyo .rl{height:2px;background:#a10f17;width:min(100%,540px);margin:26px 0 18px}
@@ -92,8 +92,8 @@
 .dxny-nyo .if b{display:block;font-size:24px;font-weight:500;letter-spacing:.02em;margin-top:2px;white-space:nowrap}
 .dxny-nyo .if b i{font-style:normal;color:#b5121b;font-weight:700}
 .dxny-nyo .nt{margin:22px 0 0;font-size:15px;color:#6b5040}
-.dxny-nyo .ph{position:relative;overflow:hidden}
-.dxny-nyo .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;max-width:none}
+.dxny-nyo .ph{position:relative;overflow:hidden;height:clamp(540px,44vw,760px);aspect-ratio:4/5}
+.dxny-nyo .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;max-width:none}
 @media (max-width:760px){
  .dxny-nyo .g{grid-template-columns:1fr;min-height:0}
  .dxny-nyo .tx{padding:28px 24px 18px}
@@ -105,7 +105,7 @@
  .dxny-nyo .if p{font-size:12px;letter-spacing:.1em}
  .dxny-nyo .if b{font-size:17px}
  .dxny-nyo .nt{display:none}
- .dxny-nyo .ph{aspect-ratio:4/3}
+ .dxny-nyo .ph{height:auto;width:100%;aspect-ratio:4/3}
 }
 
 /* prizes */
